@@ -1,0 +1,17 @@
+# 开发期文件
+_*.mjs
+_*.json
+*.log
+__pycache__/
+.pytest_cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 源码（发布只带 lib）
+src/
+tsconfig.json
+tools/

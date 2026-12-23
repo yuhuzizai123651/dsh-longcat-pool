@@ -1,0 +1,68 @@
+{
+  "name": "dsh-longcat-pool",
+  "displayName": "DSH LongCat Key Pool",
+  "description": "LongCat 多 Key 轮换池 —— 填入多把 LongCat API Key，DSH 模型选择器直接出现 LongCat 全部模型；遇 429 限流 / 402 余额不足 / 401 key 无效自动切换下一把 Key。",
+  "version": "1.0.0",
+  "author": "fork of dsh-sensenova-pool by Phoeky",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "longcat",
+    "key-rotation",
+    "key-pool",
+    "rate-limit",
+    "429",
+    "402",
+    "model-provider"
+  ],
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.1-0 <0.4.0-0"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE-ORIGINAL"
+  ],
+  "license": "LicenseRef-MITNC-1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Phoeky/dsh-sensenova-pool"
+  },
+  "homepage": "https://github.com/Phoeky/dsh-sensenova-pool#readme",
+  "bugs": "https://github.com/Phoeky/dsh-sensenova-pool/issues",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4 || >=4.0.4-0 <5.0.0-0",
+    "@deepseek-ai/schemastery": "^3.20.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.1-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.1-0",
+    "@earendil-works/pi-ai": ">=1.0.0-0 <2.0.0"
+  }
+}

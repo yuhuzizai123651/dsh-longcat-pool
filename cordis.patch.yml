@@ -1,0 +1,6 @@
+# Register the LongCat key-pool provider without changing the profile's
+# current default model. Keys are entered through the plugin's own settings
+# card / web route; nothing secret is written into this file.
+- insert:
+    - id: llm-longcat-pool
+      name: dsh-longcat-pool

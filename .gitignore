@@ -1,0 +1,19 @@
+# 开发期
+_*.mjs
+_*.json
+*.log
+__pycache__/
+.pytest_cache/
+
+# 依赖
+node_modules/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 构建产物
+dist/
+*.tsbuildinfo
