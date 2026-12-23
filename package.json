@@ -2,7 +2,7 @@
   "name": "dsh-longcat-pool",
   "displayName": "DSH LongCat Key Pool",
   "description": "LongCat 多 Key 轮换池 —— 填入多把 LongCat API Key，DSH 模型选择器直接出现 LongCat 全部模型；遇 429 限流 / 402 余额不足 / 401 key 无效自动切换下一把 Key。",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "yuhuzizai123651 (fork of dsh-sensenova-pool by Phoeky)",
   "keywords": [
     "dsh-plugin",

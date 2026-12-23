@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.2.0 — 2026-12-23
+
+**新增：拖动 Key 调整优先级。**
+
+### 拖动排序
+
+设置页的 Key 列表从上到下就是优先级顺序：
+
+- 排在第 1 位的 Key 先用，它不可用（冷却 / 失效 / 并发满）才用第 2 位
+- 拖动某一行到目标位置，或点行尾的 ↑ / ↓ 按钮
+- 顺序自动保存到凭据库，重启后保持
+
+### 轮换策略
+
+新增 `strategy` 配置（设置页有下拉框）：
+
+| 策略 | 行为 |
+|---|---|
+| `priority`（默认） | 按顺序，优先用排在前面的 Key |
+| `round-robin` | 轮询，把请求平均分给所有可用 Key |
+
+### 实现
+
+- `KeyPool` 新增 `reorderKeys()` / `moveKey()` / `setStrategy()` / `getStrategy()`
+- `pick()` 按策略分支：priority 顺序取第一个可用，round-robin 走游标
+- 路由新增 `action: 'reorder'` / `'move'` / `'strategy'`
+- 前端用 HTML5 drag & drop，带落点高亮；↑/↓ 按钮作为键盘可达替代
+- `strategy` 与 `keys` 一起持久化，重启后顺序和策略都还在
+
 ## 1.1.0 — 2026-12-23
 
 **模型设置按 LongCat 官网文档修正。**

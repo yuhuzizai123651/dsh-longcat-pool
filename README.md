@@ -65,7 +65,32 @@ ak_yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 
 新建会话，模型选择器里选「**LongCat（Key 轮换池）**」下的模型，正常对话。
 
-### 3. 看状态
+### 3. 调优先级（拖动排序）
+
+设置页的 Key 列表**从上到下就是优先级顺序**：
+
+- **排在第 1 位的 Key 先用**，它不可用（冷却中 / 失效 / 并发已满）才用第 2 位
+- **拖动某一行**到目标位置，或点行尾的 **↑ / ↓** 按钮
+- 顺序自动保存，重启后保持
+
+```
+┌─────────────────────────────────────────────┐
+│ ⠿  1  ak_2WM5E...4i15   健康  测试 ↑ ↓ 删除 │  ← 首选，先用这把
+│ ⠿  2  ak_2Su5X...h50r   健康  测试 ↑ ↓ 删除 │
+│ ⠿  3  ak_xxxxx...xxxx   冷却  测试 ↑ ↓ 删除 │  ← 冷却中，自动跳过
+└─────────────────────────────────────────────┘
+```
+
+**什么时候用哪种策略？**
+
+| 策略 | 行为 | 适合 |
+|---|---|---|
+| **按优先级**（默认） | 从第 1 位开始用，不可用才往下 | 有「主账号」和「备用账号」之分；想把某把 Key 的额度先用完 |
+| **轮询** | 平均分给所有可用 Key | 几把 Key 额度差不多，想均衡消耗、延长整体寿命 |
+
+在设置页的「轮换策略」下拉里切换。
+
+### 4. 看状态
 
 设置页会显示：
 
@@ -215,6 +240,10 @@ Add `"dsh-longcat-pool"` to `dsh.profile.bundles`, then restart DSH.
 ### Use
 
 Open **Settings → dsh-longcat-pool**, paste your keys, click **Add keys**, then pick a model under "LongCat (Key Pool)".
+
+**Priority order**: the list is ordered top-to-bottom by priority. Key #1 is used first; the next one is only touched when #1 is unavailable (cooling down, invalid, or at its concurrency limit). Drag a row, or use the ↑/↓ buttons — the order is saved automatically.
+
+Switch to **round-robin** in the "Rotation strategy" dropdown if you'd rather spread requests evenly across all keys.
 
 ### Failover
 
