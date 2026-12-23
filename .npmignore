@@ -5,6 +5,9 @@ _*.json
 __pycache__/
 .pytest_cache/
 
+# 市场提交文件（不进安装包）
+market-entry.yml
+
 # 编辑器 / 系统
 .vscode/
 .idea/
