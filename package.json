@@ -3,7 +3,7 @@
   "displayName": "DSH LongCat Key Pool",
   "description": "LongCat 多 Key 轮换池 —— 填入多把 LongCat API Key，DSH 模型选择器直接出现 LongCat 全部模型；遇 429 限流 / 402 余额不足 / 401 key 无效自动切换下一把 Key。",
   "version": "1.0.0",
-  "author": "fork of dsh-sensenova-pool by Phoeky",
+  "author": "yuhuzizai123651 (fork of dsh-sensenova-pool by Phoeky)",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
@@ -40,10 +40,10 @@
   "license": "LicenseRef-MITNC-1.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Phoeky/dsh-sensenova-pool"
+    "url": "git+https://github.com/yuhuzizai123651/dsh-longcat-pool.git"
   },
-  "homepage": "https://github.com/Phoeky/dsh-sensenova-pool#readme",
-  "bugs": "https://github.com/Phoeky/dsh-sensenova-pool/issues",
+  "homepage": "https://github.com/yuhuzizai123651/dsh-longcat-pool#readme",
+  "bugs": "https://github.com/yuhuzizai123651/dsh-longcat-pool/issues",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
