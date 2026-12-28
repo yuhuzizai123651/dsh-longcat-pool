@@ -1,5 +1,74 @@
 # Changelog
 
+## 1.3.0 — 2026-12-28
+
+**适配 DSH 0.4.0。**
+
+从 0.2.2-rc.5 升到 0.4.0-rc.1，跨过 0.2.3 / 0.3.0 / 0.4.0 三个 minor。逐条核对升级指南后，
+改动三处：
+
+### 1. WebServer 路由显式声明 `auth`
+
+DSH 0.2.2-rc.2 起，`webServer.register()` 的 `auth` 字段默认 `required`
+（此前路由是公开的）。
+
+```js
+// 之前
+webServer.register({ kind: 'exact', path, handler })
+
+// 现在
+webServer.register({ kind: 'exact', path, handler, auth: 'required' })
+```
+
+为什么用 `required` 而不是 `anonymous`：这些路由读写用户的 key 池，必须由已登录的
+DSH 页面调用；写操作另外还要 `x-longcat-pool-admin` 令牌，双重保护。
+
+旧版没有 `auth` 字段，传了会被忽略，所以这个写法在 0.2.1 上同样安全。
+
+### 2. `installSection` → `configure`
+
+DSH 0.4.0 移除了 `settings.installSection`，改为 `settings.configure(presentation)`：
+
+- 新 API 不再由插件声明 schema（schema 来自插件自己的 `Config`）
+- 只声明「这个实例要不要出现在自动生成的配置页里」
+
+现在两个 API 都试（先新后旧），都不存在就静默降级。
+
+**注意**：设置卡片本身走的是 client slot（`settings.section` / `plugins.bundle.config`），
+这两个 slot 在 0.4.0 里仍然存在，所以界面不受影响。
+
+### 3. Node.js 版本要求
+
+| 版本 | `engines.node` |
+|---|---|
+| 1.2.0 及之前 | `^22.19.0 \| >=24.0.0` |
+| 1.3.0 | `^24.22.3 \| >=26.13.1` |
+
+跟随 DSH 0.2.3-alpha.1 的要求（内置 undici 首次包含 2026 年 11 月安全修复的版本）。
+
+### 已核对但未改动的 API
+
+| API | 状态 |
+|---|---|
+| `PiAiAdapter` 构造签名 | 未变（`constructor(config)`） |
+| `ctx.llm.registerAdapter` / `registerConfigurableProviders` | 未变 |
+| `ctx.credentials.modifyRecord` | 未变 |
+| `ctx.slots.inject` / `register` | 未变 |
+| `settings.section` / `plugins.bundle.config` slot | 仍存在 |
+| pi-ai `1.11.0` 模型目录 | 只影响内置提供商，不影响本插件（用自己的 provider） |
+| React 19 客户端运行时 | 本插件只用 hooks + `createElement`，无 19 移除的 API |
+
+### 验证
+
+在 DSH `0.4.0-rc.1` 上实测：
+
+| 项 | 结果 |
+|---|---|
+| 插件加载 | `enabled: true`, `installed: true` |
+| shim 监听 | `127.0.0.1:8791` |
+| 经 shim 请求 LongCat | HTTP 200 |
+| 8 个模块语法 | 全部 OK |
+
 ## 1.2.0 — 2026-12-23
 
 **新增：拖动 Key 调整优先级。**
